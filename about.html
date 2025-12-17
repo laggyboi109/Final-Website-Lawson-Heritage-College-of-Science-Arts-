@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Lawson Heritage College of Science & Arts</title>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <h1 class="site-title">Lawson Heritage College of Science & Arts</h1>
+
+    <nav class="topnav">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/service">Programs and Sports</a>
+      <a href="/contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h2>Excellence. Innovation. Heritage.</h2>
+      <p>Shaping the next generation of Black creators in technology, art, and design.</p>
+      <button onclick="openModal()" class="hero-btn">Apply Now</button>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT CONTENT -->
+<main class="content-section">
+
+  <h2>About Lawson Heritage</h2>
+  <p>
+    Lawson Heritage College of Science & Arts was founded with a bold vision: to create a space where
+    Black creativity, technology, and culture thrive together. Located in Durham, North Carolina—
+    historically known as Black Wall Street—our institution stands on a legacy of innovation,
+    resilience, and excellence.
+  </p>
+
+  <h2>Our Mission</h2>
+  <p>
+    Our mission is to educate and empower the next generation of Black creators in video game
+    development, art design, sound design, and digital media. We combine rigorous academics with
+    hands-on experience, preparing students to lead, innovate, and shape the future of creative
+    technology.
+  </p>
+
+  <h2>Our Vision</h2>
+  <p>
+    Lawson Heritage envisions a future where Black designers, engineers, artists, and storytellers
+    are at the forefront of the digital world. We strive to be a nationally recognized institution
+    that produces graduates who are not only skilled professionals, but also cultural leaders and
+    change-makers.
+  </p>
+
+  <h2>Why Lawson Heritage?</h2>
+  <p>
+    • Industry-focused programs in gaming, art, and sound design<br>
+    • A culturally affirming, student-centered environment<br>
+    • Commitment to Black excellence in STEM and the arts<br>
+    • Strong emphasis on creativity, innovation, and entrepreneurship
+  </p>
+
+</main>
+
+<!-- APPLICATION MODAL -->
+<div id="modalBackdrop" class="modal-backdrop" style="display:none;">
+  <div class="modal-box">
+    <p>Enter the necessary text below, then press "Submit" to send your application.</p>
+
+    <form id="myForm">
+      <label>First name:</label>
+      <input type="text" id="fnameInput" name="fname">
+
+      <label>Last name:</label>
+      <input type="text" id="lnameInput" name="lname">
+
+      <label>Grade:</label>
+      <input type="text" id="gradeInput" name="grade">
+
+      <label>School:</label>
+      <input type="text" id="schoolInput" name="school">
+
+      <input type="submit" value="Submit" class="submit-btn">
+    </form>
+
+    <p id="result"></p>
+    <button onclick="closeModal()" class="close-btn">Close</button>
+  </div>
+</div>
+
+<!-- DARK MODE -->
+<section class="darkmode-section">
+  <h3>Dark Mode</h3>
+  <button onclick="toggleMode()" id="modeBtn">🌑 Dark Mode</button>
+</section>
+
+<!-- SCRIPTS -->
+<script>
+  function openModal() {
+    document.getElementById("modalBackdrop").style.display = "block";
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").style.display = "none";
+  }
+
+  document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let fname = document.getElementById("fnameInput").value;
+    let lname = document.getElementById("lnameInput").value;
+    let grade = document.getElementById("gradeInput").value;
+    let school = document.getElementById("schoolInput").value;
+
+    document.getElementById("result").innerHTML =
+      "Thank you, " + fname + " " + lname +
+      "! We received your application. We appreciate you for transferring from " +
+      school + ".";
+  });
+
+  function toggleMode() {
+    document.body.classList.toggle('light-mode');
+    const btn = document.getElementById("modeBtn");
+    if (document.body.classList.contains('light-mode')) {
+      btn.innerText = "☀️ Light Mode";
+    } else {
+      btn.innerText = "🌑 Dark Mode";
+    }
+  }
+</script>
+
+</body>
+</html>

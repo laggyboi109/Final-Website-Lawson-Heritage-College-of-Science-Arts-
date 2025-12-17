@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+  <title>About Us | Lawson Heritage College of Science & Arts</title>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <h1 class="site-title">Lawson Heritage College of Science & Arts</h1>
+
+    <nav class="topnav">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/service">Programs and Sports</a>
+      <a href="/contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <div class="hero-overlay">
+    <div class="hero-content">
+      <h2>Excellence. Innovation. Heritage.</h2>
+      <p>Shaping the next generation of Black creators in technology, art, and design.</p>
+      <button onclick="openModal()" class="hero-btn">Apply Now</button>
+    </div>
+  </div>
+</section>
+
+
+<!-- ABOUT CONTENT -->
+<main class="content-section">
+
+  <h2>Academic Programs</h2>
+  <p>
+    Lawson Heritage College of Science & Arts is nationally recognized for innovative, future-facing
+    academic programs that blend creativity with technology.
+  </p>
+
+  <h3>Signature Degree Programs</h3>
+  <p>
+    • Video Game Design & Development<br>
+    • Computer Science with a Focus in Creative Technologies<br>
+    • Digital Art & Illustration<br>
+    • Sound Design & Audio Engineering<br>
+    • Animation & Visual Effects (VFX)<br>
+    • Interactive Media & User Experience (UX) Design<br>
+    • Creative Coding & Software Engineering
+  </p>
+
+  <h3>Career & Skill-Based Programs</h3>
+  <p>
+    • Game Engine Development (Unity & Unreal)<br>
+    • Music Production & Digital Audio Workstations (DAWs)<br>
+    • Esports Management & Broadcasting<br>
+    • Digital Entrepreneurship & Startup Development<br>
+    • AI in Art, Music, and Gaming
+  </p>
+
+  <h2>Athletics & Competitive Programs</h2>
+  <p>
+    While Lawson Heritage emphasizes academic excellence, we also foster teamwork, discipline,
+    and leadership through competitive sports and events.
+  </p>
+
+  <h3>Varsity & Club Sports</h3>
+  <p>
+    • Basketball (Men’s & Women’s)<br>
+    • Track & Field<br>
+    • Soccer<br>
+    • Flag Football<br>
+    • Cross Country
+  </p>
+
+  <h3>Esports & Competitive Events</h3>
+  <p>
+    • Collegiate Esports Teams (FPS, Fighting Games, MOBAs)<br>
+    • Annual Intercollegiate Gaming Tournaments<br>
+    • Game Jams & Hackathons<br>
+    • Digital Art & Animation Showcases<br>
+    • Music & Sound Design Competitions
+  </p>
+
+  <h2>Why We Excel</h2>
+  <p>
+    • Industry-connected faculty and mentors<br>
+    • State-of-the-art labs, studios, and gaming arenas<br>
+    • Strong emphasis on Black innovation and representation<br>
+    • Real-world projects, internships, and showcases<br>
+    • A supportive, creative, and competitive campus culture
+  </p>
+
+</main>
+
+<!-- APPLICATION MODAL -->
+<div id="modalBackdrop" class="modal-backdrop" style="display:none;">
+  <div class="modal-box">
+    <p>Enter the necessary text below, then press "Submit" to send your application.</p>
+
+    <form id="myForm">
+      <label>First name:</label>
+      <input type="text" id="fnameInput" name="fname">
+
+      <label>Last name:</label>
+      <input type="text" id="lnameInput" name="lname">
+
+      <label>Grade:</label>
+      <input type="text" id="gradeInput" name="grade">
+
+      <label>School:</label>
+      <input type="text" id="schoolInput" name="school">
+
+      <input type="submit" value="Submit" class="submit-btn">
+    </form>
+
+    <p id="result"></p>
+    <button onclick="closeModal()" class="close-btn">Close</button>
+  </div>
+</div>
+
+<!-- DARK MODE -->
+<section class="darkmode-section">
+  <h3>Dark Mode</h3>
+  <button onclick="toggleMode()" id="modeBtn">🌑 Dark Mode</button>
+</section>
+
+<!-- SCRIPTS -->
+<script>
+  function openModal() {
+    document.getElementById("modalBackdrop").style.display = "block";
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").style.display = "none";
+  }
+
+  document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let fname = document.getElementById("fnameInput").value;
+    let lname = document.getElementById("lnameInput").value;
+    let grade = document.getElementById("gradeInput").value;
+    let school = document.getElementById("schoolInput").value;
+
+    document.getElementById("result").innerHTML =
+      "Thank you, " + fname + " " + lname +
+      "! We received your application. We appreciate you for transferring from " +
+      school + ".";
+  });
+
+  function toggleMode() {
+    document.body.classList.toggle('light-mode');
+    const btn = document.getElementById("modeBtn");
+    if (document.body.classList.contains('light-mode')) {
+      btn.innerText = "☀️ Light Mode";
+    } else {
+      btn.innerText = "🌑 Dark Mode";
+    }
+  }
+</script>
+
+</body>
+</html>

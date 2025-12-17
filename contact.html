@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/static/style.css">
+  <title>Lawson Heritage College of Science & Arts</title>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-inner">
+    <h1 class="site-title">Lawson Heritage College of Science & Arts</h1>
+
+    <nav class="topnav">
+      <a href="/">Home</a>
+      <a href="/about">About Us</a>
+      <a href="/service">Programs and Sports</a>
+      <a href="/contact">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h2>Get in Touch</h2>
+        <p>We’d love to hear from you. Reach out with questions, ideas, or feedback.</p>
+        <button class="hero-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact Us</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="content-section">
+    <h2>Contact Information</h2>
+    <p>
+      Address:<br />
+      300 Heritage Crossing<br />
+      Albemarle, NC 28001
+    </p>
+    <p>
+      Phone:<br />
+      (404) 681-2800
+    </p>
+    <p>
+      Email:<br />
+      info@lawsonheritage.edu
+    </p>
+  </section>
+
+  <!-- CONTACT FORM -->
+  <section class="content-section">
+    <h2>Send Us a Message</h2>
+    <form>
+      <p>
+        <input type="text" placeholder="Full Name" required />
+      </p>
+      <p>
+        <input type="text" placeholder="Email Address" required />
+      </p>
+      <p>
+        <input type="text" placeholder="Subject" />
+      </p>
+      <p>
+        <textarea rows="5" placeholder="Your message" style="width:100%; padding:0.6em; border-radius:8px;"></textarea>
+      </p>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- DARK MODE TOGGLE -->
+  <section class="darkmode-section">
+  <h3>Dark Mode</h3>
+  <button onclick="toggleMode()" id="modeBtn">🌑 Dark Mode</button>
+</section>
+
+<!-- SCRIPTS -->
+<script>
+  function openModal() {
+    document.getElementById("modalBackdrop").style.display = "block";
+  }
+
+  function closeModal() {
+    document.getElementById("modalBackdrop").style.display = "none";
+  }
+
+  document.getElementById("myForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    let fname = document.getElementById("fnameInput").value;
+    let lname = document.getElementById("lnameInput").value;
+    let grade = document.getElementById("gradeInput").value;
+    let school = document.getElementById("schoolInput").value;
+
+    document.getElementById("result").innerHTML =
+      "Thank you, " + fname + " " + lname +
+      "! We received your application. We appreciate you for transferring from " +
+      school + ".";
+  });
+
+  function toggleMode() {
+    document.body.classList.toggle('light-mode');
+    const btn = document.getElementById("modeBtn");
+    if (document.body.classList.contains('light-mode')) {
+      btn.innerText = "☀️ Light Mode";
+    } else {
+      btn.innerText = "🌑 Dark Mode";
+    }
+  }
+</script>
+
+</body>
+</html>
